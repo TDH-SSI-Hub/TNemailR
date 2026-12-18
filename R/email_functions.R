@@ -232,6 +232,35 @@ email_send <- function(to, subject, body, from = NA, attach = c(), cc = c(), bcc
 }
 
 
+#' Set credentials for REDCap email project
+#'
+#' Set the token for the REDCap email project. It is saved on your machine,
+#' in your machine alongside your other Windows credentials. Token must be set once on each machine running scripts.
+#'
+#' @param email_token The token for the REDCap email project
+#'
+#' @returns Nothing
+#' @export
+email_credentials_set <- function(email_token = NA) {
+  if (!is.na(email_token)) {
+    keyring::key_set_with_value("REDCap email project", "TNemailR", email_token)
+    message("Email token set.")
+  }
+  message("Do not save scripts with tokens in them")
+}
+
+
+#' Retrieve credentials for REDCap email project
+#'
+#' Internal function to retrieve API credentials
+#'
+#'
+#' @returns API token
+email_credentials_get <- function() {
+    return(keyring::key_get("REDCap email project", "TNemailR"))
+}
+
+
 
 #' Send an email via REDCap Email Process
 #'
@@ -247,7 +276,10 @@ email_send <- function(to, subject, body, from = NA, attach = c(), cc = c(), bcc
 #'
 #' @return T/F
 #' @export
-email_redcap<-function(token, api_url , to,subject, body, attachments=c(), cc=c()){
+email_redcap<-function(to,subject, body, attachments=c(), cc=c()){
+  
+  token<-email_credentials_get()
+  api_url<-"https://redcap.health.tn.gov/redcap/api/"
   
   starting_id <- REDCapR::redcap_next_free_record_name(api_url, token = token, verbose = F)
   

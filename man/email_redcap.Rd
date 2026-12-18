@@ -4,13 +4,9 @@
 \alias{email_redcap}
 \title{Send an email via REDCap Email Process}
 \usage{
-email_redcap(token, api_url, to, subject, body, attachments = c(), cc = c())
+email_redcap(to, subject, body, attachments = c(), cc = c())
 }
 \arguments{
-\item{token}{API Token}
-
-\item{api_url}{API url}
-
 \item{to}{1-3 recipient emails}
 
 \item{subject}{Email subject}
@@ -20,6 +16,10 @@ email_redcap(token, api_url, to, subject, body, attachments = c(), cc = c())
 \item{attachments}{0-3 Attachments. File size is limited to 20mb.}
 
 \item{cc}{Email cc}
+
+\item{token}{API Token}
+
+\item{api_url}{API url}
 }
 \value{
 T/F
