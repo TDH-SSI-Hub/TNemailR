@@ -7,15 +7,15 @@
 email_redcap(to, subject, body, attachments = c(), cc = c())
 }
 \arguments{
-\item{to}{1-3 recipient emails}
+\item{to}{1-10 recipient emails}
 
 \item{subject}{Email subject}
 
 \item{body}{Email body}
 
-\item{attachments}{0-3 Attachments. File size is limited to 20mb.}
+\item{attachments}{0-20 Attachments. File size is limited to 20mb.}
 
-\item{cc}{Email cc}
+\item{cc}{0-10 Email cc}
 
 \item{token}{API Token}
 
